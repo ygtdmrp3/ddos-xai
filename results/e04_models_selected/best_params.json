@@ -1,0 +1,16 @@
+{
+  "dt": {
+    "max_depth": 20
+  },
+  "lgbm": {
+    "num_leaves": 31
+  },
+  "lr": {},
+  "mlp": {},
+  "rf": {
+    "n_estimators": 300
+  },
+  "xgb": {
+    "max_depth": 10
+  }
+}

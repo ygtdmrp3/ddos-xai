@@ -1,0 +1,29 @@
+# G2.9 — Engelleme kural metni prototipi (yol haritası FR-4, FR-5, FR-6, FR-8). Kurallar çalıştırılmaz.
+# Dağıtılan model (e07'deki seçim kuralı) test gününün akışlarına karar verir; 'saldırı' denen akışlar
+# en etkili üç özniteliğin SHAP gerekçesiyle kural metnine dönüşür. Anahtar: UDP + yansıtma hizmet
+# portu ise protokol + kaynak port ve hız sınırı, değilse kaynak IP. Kaynak IP kuralları süreli ipset.
+# Bir kaynağın engellenmesi için gereken kanıt düzeyleri denenir; test günü zaman sırasıyla oynatılır.
+name: e12_rules
+kind: rules
+base: ../../configs/base.yaml
+models: []
+features:
+  columns_from: e03_feature_selection/selected_features.json
+  params_from: e04_models_selected/best_params.json
+shap:
+  choose_from: e04_models_selected/metrics.csv
+  loao_from: e06_loao/loao.csv
+rules:
+  timeout: 300                 # saniye; süre dolunca kural düşer (FR-5)
+  reflection_rate: 1000/second # yansıtma anahtarında hız sınırı
+  policy: {min_flags: 10, min_share: 0.5}   # kural metni bu kanıt düzeyiyle yazılır
+  policies:                    # duyarlılık: her düzeyde düşen saldırı ve normal akış payı
+    - {min_flags: 1, min_share: 0.0}
+    - {min_flags: 10, min_share: 0.0}
+    - {min_flags: 100, min_share: 0.0}
+    - {min_flags: 1, min_share: 0.5}
+    - {min_flags: 10, min_share: 0.5}
+    - {min_flags: 100, min_share: 0.5}
+  shap_per_rule: 2000          # kural başına SHAP gerekçesi için en çok bu kadar akış
+  audit_sample: 200            # denetim kaydı örneği (FR-6)
+  latency_rows: 200            # karardan kural metnine geçiş süresi ölçümü

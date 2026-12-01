@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ddosxai"
+version = "0.1.0"
+description = "Açıklanabilir ve hafif DDoS tespiti ve engelleme (YZL-405 Part 2)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []  # sürümler requirements.txt içinde sabit
+
+[project.scripts]
+ddosxai = "ddosxai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

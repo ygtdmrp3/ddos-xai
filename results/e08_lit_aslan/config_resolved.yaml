@@ -1,0 +1,144 @@
+seed: 42
+paths:
+  data_root: ../ddos-data
+  raw_subdir: raw
+  interim_subdir: interim
+  processed_subdir: processed
+  results_dir: results
+ingest:
+  chunksize: 250000
+  part_rows: 1000000
+runtime:
+  workers: 1
+days:
+  train: 01-12
+  test: 03-11
+columns:
+  exclude_from_model:
+  - Source IP
+  - Destination IP
+  - Source Port
+  - Destination Port
+  - Timestamp
+  - Inbound
+  one_hot:
+    Protocol:
+    - 0
+    - 6
+    - 17
+cleaning:
+  drop_duplicates: true
+  impute_if_class_loss_above: 0.01
+sampling:
+  max_per_attack: 20000
+  keep_all_benign: true
+validation:
+  fraction: 0.2
+  by: rows
+preprocessing:
+  scale_models:
+  - knn
+  resampling: none
+  scaler: minmax
+evaluation:
+  unseen_type: PortMap
+  common_types:
+  - NetBIOS
+  - LDAP
+  - MSSQL
+  - UDP
+  - UDP-Lag
+  - SYN
+  latency_single_rows: 1000
+selection:
+  correlation_threshold: 0.95
+  mi_sample: 50000
+  mi_keep: 30
+  shap_model: lgbm
+  shap_rounds: 5
+  shap_fit_fraction: 0.5
+  shap_sample: 5000
+  k_values:
+  - 5
+  - 10
+  - 15
+  - 20
+  candidate_k:
+  - 5
+  - 10
+  - 15
+  max_f1_loss: 0.005
+  reference_model: lgbm
+name: e08_lit_aslan
+kind: literature
+models:
+- j48
+- rf
+- ds
+- knn
+- ada
+- nb
+model_params:
+  knn:
+    n_neighbors: 1
+  rf:
+    max_features: log2
+features:
+  columns:
+  - Init_Win_bytes_forward
+  - Init_Win_bytes_backward
+  - Fwd Header Length
+  - Destination Port
+  - Bwd Header Length
+  - Total Backward Packets
+  - Source Port
+  - min_seg_size_forward
+  - Flow IAT Max
+  - Flow IAT Mean
+  - Flow Duration
+  - Flow Packets/s
+  - Max Packet Length
+  - Flow IAT Std
+  - Total Fwd Packets
+  - Bwd Packet Length Max
+  - Total Length of Bwd Packets
+  - Subflow Bwd Bytes
+  - Packet Length Variance
+  - Packet Length Std
+conditions:
+- name: rastgele_portlu
+  split: random
+  classes:
+  - Benign
+  - NTP
+  - NetBIOS
+  - LDAP
+  - DNS
+  - MSSQL
+  - SSDP
+  per_class: 577
+  test_fraction: 0.3
+  repeats: 10
+  identifiers:
+  - Source Port
+  - Destination Port
+- name: rastgele_portsuz
+  split: random
+  classes:
+  - Benign
+  - NTP
+  - NetBIOS
+  - LDAP
+  - DNS
+  - MSSQL
+  - SSDP
+  per_class: 577
+  test_fraction: 0.3
+  repeats: 10
+- name: gun_portlu
+  split: day
+  identifiers:
+  - Source Port
+  - Destination Port
+- name: gun_portsuz
+  split: day

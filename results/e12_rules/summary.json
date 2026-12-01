@@ -1,0 +1,18 @@
+{
+  "model": "xgb",
+  "n_features": 5,
+  "n_flows": 135334,
+  "n_flagged": 91621,
+  "flow_attack_recall": 0.9971849093407811,
+  "flow_fpr": 0.036513989269720215,
+  "reflection_key_share": 0.0004876535000221661,
+  "policy": {
+    "min_flags": 10,
+    "min_share": 0.5
+  },
+  "timeout": 300,
+  "n_rules": 9,
+  "attack_blocked_share": 0.9979939708294543,
+  "benign_blocked_share": 0.0037910699241786015,
+  "rule_ms_median": 1.5507290000016383
+}

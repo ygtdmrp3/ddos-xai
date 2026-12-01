@@ -1,0 +1,9 @@
+# Ek sınama (K3, K9): kimlik sütunları sayıya çevrilip modele verilirse ne olur?
+# [6] ham 88 sütunu, kimlik sütunlarını çıkardığını belirtmeden kullanmış ve tüm
+# özniteliklerle RF'de makro F1 48,63 bildirmiştir. Bu deneyler yalnız kıyas içindir;
+# asıl modellerde kimlik sütunu kullanılmaz. IP → tamsayı, zaman damgası → epoch saniyesi.
+name: e02_ids_port
+base: ../../configs/base.yaml
+models: [lr, rf]
+features:
+  include_identifiers: [Source Port, Destination Port]

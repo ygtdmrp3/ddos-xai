@@ -1,0 +1,46 @@
+# G2.8 — [9] Aslan (2022) yeniden üretimi (yol haritası 4.5.1, K10).
+# Yayımlanan kurulum: eğitim gününün altı DrDoS dosyası (NTP, NetBIOS, LDAP, DNS, MSSQL, SSDP) ve
+# normal trafik; ikili ayrımda 4.039 akış (7 sınıf × 577); bilgi kazancıyla seçilmiş 20 öznitelik
+# (Source Port ve Destination Port dahil; makalenin Tablo 6'sı); Weka'da J48, RF, DS, KNN,
+# AdaBoost ve BN; %70/%30 rastgele bölme. Bildirilen: RF doğruluğu %99,8–99,9.
+# Burada 2 × 2 düzen: bölme (küçük örneklemde rastgele, 10 tekrar | gün bölmesi) ×
+# portlar (modele verilir | verilmez). Fark, rastgele bölme ve kimlik sütunlarının sonucu
+# nasıl etkilediğini sayıyla gösterir.
+# Weka → sklearn sadeleştirmeleri: J48 → entropi ölçütlü karar ağacı (yaprakta en az 2 örnek,
+# budama yok); BN → Gaussian NB; KNN (IBk) → k = 1, min-max ölçekli; AdaBoostM1 → 10 tur karar
+# kütüğü; RF → 100 ağaç, bölünme başına log2 öznitelik.
+name: e08_lit_aslan
+kind: literature
+base: ../../configs/base.yaml
+models: [j48, rf, ds, knn, ada, nb]
+model_params:
+  knn: {n_neighbors: 1}
+  rf: {max_features: log2}
+preprocessing:
+  scale_models: [knn]
+  scaler: minmax
+features:
+  columns: [Init_Win_bytes_forward, Init_Win_bytes_backward, Fwd Header Length, Destination Port,
+            Bwd Header Length, Total Backward Packets, Source Port, min_seg_size_forward, Flow IAT Max,
+            Flow IAT Mean, Flow Duration, Flow Packets/s, Max Packet Length, Flow IAT Std,
+            Total Fwd Packets, Bwd Packet Length Max, Total Length of Bwd Packets, Subflow Bwd Bytes,
+            Packet Length Variance, Packet Length Std]
+conditions:
+  - name: rastgele_portlu
+    split: random
+    classes: [Benign, NTP, NetBIOS, LDAP, DNS, MSSQL, SSDP]
+    per_class: 577
+    test_fraction: 0.3
+    repeats: 10
+    identifiers: [Source Port, Destination Port]
+  - name: rastgele_portsuz
+    split: random
+    classes: [Benign, NTP, NetBIOS, LDAP, DNS, MSSQL, SSDP]
+    per_class: 577
+    test_fraction: 0.3
+    repeats: 10
+  - name: gun_portlu
+    split: day
+    identifiers: [Source Port, Destination Port]
+  - name: gun_portsuz
+    split: day

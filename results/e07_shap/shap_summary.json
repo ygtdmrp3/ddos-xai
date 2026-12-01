@@ -1,0 +1,32 @@
+{
+  "model": "xgb",
+  "params": {
+    "max_depth": 10
+  },
+  "choice": {
+    "rule": "doğrulama makro F1'i en iyiden en çok 0.005 düşük adaylar içinde LOAO ortalama yakalama oranı en yüksek olan; eşitlikte lgbm, xgb, dt sırası",
+    "candidates": [
+      {
+        "model": "xgb",
+        "macro_f1": 0.997502,
+        "loao_mean_recall": 0.991666
+      },
+      {
+        "model": "lgbm",
+        "macro_f1": 0.99738,
+        "loao_mean_recall": 0.991437
+      },
+      {
+        "model": "dt",
+        "macro_f1": 0.998448,
+        "loao_mean_recall": 0.988971
+      }
+    ]
+  },
+  "sample": 2999,
+  "top3_global": [
+    "Bwd Packets/s",
+    "Avg Fwd Segment Size",
+    "Init_Win_bytes_forward"
+  ]
+}

@@ -1,0 +1,11 @@
+# Python 3.11–3.13. Sürümler duman testinde birlikte denendi.
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+scikit-learn==1.9.1
+PyYAML==6.0.3
+imbalanced-learn==0.14.2
+xgboost==3.4.1
+lightgbm==4.7.0
+shap==0.54.1
+matplotlib==3.11.2

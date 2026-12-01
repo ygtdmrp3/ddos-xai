@@ -1,0 +1,17 @@
+# G2.8 — Çalışma noktası: test gününde dağıtılan modelin yanlış pozitif oranı %1 hedefinin
+# üstünde kaldı (XGBoost %3,65). Karar eşiği doğrulama kümesindeki YP hedeflerine göre seçilir;
+# ayrıca eğitim kümesinde ADASYN ile yeniden örnekleme ([5]) ve dengeli sınıf ağırlığı denenir.
+# Test günü bu seçimlerde kullanılmaz, yalnız ölçülür.
+name: e11_operating_point
+kind: operating_point
+base: ../../configs/base.yaml
+models: []
+features:
+  columns_from: e03_feature_selection/selected_features.json
+  params_from: e04_models_selected/best_params.json
+shap:
+  choose_from: e04_models_selected/metrics.csv
+  loao_from: e06_loao/loao.csv
+operating_point:
+  val_fpr_targets: [0.01, 0.005, 0.001]
+  resampling: [none, adasyn, agirlik]

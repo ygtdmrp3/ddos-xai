@@ -1,0 +1,92 @@
+# Ortak yapılandırma: Yol haritası 9.2'deki kararlar (K1–K13) burada ayar değeridir.
+# Bir karar değişirse kod değil bu dosya değişir ve deney yeniden çalıştırılır.
+
+seed: 42
+
+paths:
+  # Ham ve ara veri büyüktür, depoya girmez: varsayılan yer deponun yanındaki
+  # ddos-data/ klasörü (yzl405/ddos-data). DDOSXAI_DATA ortam değişkeni bunu ezer.
+  data_root: ../ddos-data
+  raw_subdir: raw              # CSV-01-12.zip ve CSV-03-11.zip burada (açılmadan)
+  interim_subdir: interim      # gün/dosya başına Parquet (ingest çıktısı)
+  processed_subdir: processed  # örneklenmiş train/val/test (prepare çıktısı)
+  results_dir: results         # sonuç CSV'leri depoda tutulur
+
+ingest:
+  chunksize: 250000            # CSV okuma parçası; bellek azsa düşür
+  part_rows: 1000000           # Parquet parça boyu; yarıda kalırsa biten parçalar atlanır
+
+runtime:
+  workers: 1                   # ingest/prepare paralel süreç sayısı (sonucu değiştirmez); çekirdek sayısını aşma
+
+days:
+  # K1: resmi eğitim günü → resmi test günü. Test günü (03-11 = 3 Kasım 2018)
+  # eğitim gününden (01-12 = 1 Aralık 2018) önce kaydedildiği için bölmenin
+  # adı "gün (oturum) bazlı"dır; ters yön ek deney olarak çalıştırılır.
+  train: "01-12"
+  test: "03-11"
+
+columns:
+  # K3: ağdan ağa değişen kimlik sütunları modele girmez (veride meta olarak kalır).
+  # K13 (yeni): Inbound, IP adresinden türetilen ve ağa özgü bir bayrak; o da girmez.
+  # Unnamed: 0, Flow ID ve SimillarHTTP ingest sırasında hiç yazılmaz.
+  exclude_from_model:
+    - Source IP
+    - Destination IP
+    - Source Port
+    - Destination Port
+    - Timestamp
+    - Inbound
+  # Protocol sabit kategorilerle one-hot kodlanır (öğrenilen bir şey yok → sızıntı yok).
+  one_hot:
+    Protocol: [0, 6, 17]
+
+cleaning:
+  # K4: tekrarlı satırlar (kimlik sütunları dışında aynı olanlar) silinir;
+  # NaN/Inf içeren satırlar atılır. Bir sınıf tekrarsız satırlarının bu oranından
+  # fazlasını kaybedecekse atılmaz, modelde eğitim medyanıyla doldurulur.
+  drop_duplicates: true
+  impute_if_class_loss_above: 0.01
+
+sampling:
+  # K5: her gün kendi içinde, tekrarlar silindikten sonra; normal trafiğin tamamı,
+  # saldırı türü başına en fazla bu kadar akış. Duyarlılık için 100000 ile de denenir.
+  max_per_attack: 20000
+  keep_all_benign: true
+
+validation:
+  # K2: doğrulama kümesi her sınıfın zamanca sonundan ayrılır. by: rows → sınıfın
+  # akışları zamana göre sıralanır, son %20'si doğrulama (her sınıfta tam %20).
+  # by: time (zaman aralığının son %20'si) gerçek veride dengesizdi: akışlar zamana
+  # düzgün yayılmadığı için NTP'de eğitime 47, doğrulamaya 19.953 akış düşüyordu
+  # (results/data_checks/split_counts_*_a9ceb0f5.csv). Bu yüzden rows seçildi.
+  fraction: 0.2
+  by: rows
+
+preprocessing:
+  # K6: ölçekleme bölmeden sonra, yalnız eğitim kümesinde fit edilir; LR ve MLP için.
+  scale_models: [lr, mlp]
+  resampling: none             # none | adasyn | class_weight  (G2.7'de denenecek)
+
+evaluation:
+  # K7: ana ölçüt test gününde ikili makro F1; PortMap test gününde görülmemiş tür.
+  unseen_type: PortMap
+  common_types: [NetBIOS, LDAP, MSSQL, UDP, UDP-Lag, SYN]
+  latency_single_rows: 1000
+
+selection:
+  # K8: adımların hepsi yalnız eğitim kümesinde öğrenilir; k doğrulama kümesine göre
+  # seçilir, test günü yalnız raporlanır. Sıra: sabit/kopya → MI → |r| > eşik → SHAP.
+  correlation_threshold: 0.95
+  mi_sample: 50000             # karşılıklı bilgi için tabakalı alt örnek (hız için)
+  mi_keep: 30                  # SHAP sırasına giren en fazla öznitelik (MI sırasıyla)
+  shap_model: lgbm             # sırayı veren ağaç modeli
+  shap_rounds: 5               # model eğitimin farklı tabakalı yarılarında 5 kez eğitilir (kararlılık)
+  shap_fit_fraction: 0.5
+  shap_sample: 5000            # her turda SHAP hesaplanan eğitim akışı sayısı
+  k_values: [5, 10, 15, 20]    # 20 yalnız kıyas için raporlanır
+  candidate_k: [5, 10, 15]
+  max_f1_loss: 0.005           # tüm özniteliklere göre izin verilen doğrulama makro F1 kaybı (0,5 puan)
+  reference_model: lgbm
+
+# K9 (kestirme öznitelik kontrolü) e02'de, K10 (yeniden üretim) G2.8'de.

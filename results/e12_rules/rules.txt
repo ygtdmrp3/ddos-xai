@@ -1,0 +1,15 @@
+# ddos-xai G2.9 kural metni prototipi: BU DOSYA ÇALIŞTIRILMAZ (Part 2'de kurallar yalnız metin olarak üretilir).
+# Model: xgb (5 öznitelik), karar eşiği 0,5. Anahtar (FR-8): UDP + yansıtma hizmet portu ise protokol + kaynak port ve hız sınırı, değilse kaynak IP.
+# Kanıt: en az 10 'saldırı' kararı ve kaynağın akışlarında 'saldırı' payı en az %50. Süre: 300 sn (FR-5).
+# Açıklama alanı (FR-4): model, karar sayısı, ortalama olasılık; en etkili üç öznitelik = ortanca değer ve ortalama SHAP katkısı (log-odds).
+ipset create ddosxai_engel hash:ip timeout 300 comment -exist
+iptables -I FORWARD -m set --match-set ddosxai_engel src -j DROP
+ipset add ddosxai_engel 172.16.0.5 timeout 300 comment "xgb n=89639 p=1.00 | Avg Fwd Segment Size=349.5 +4.23 | Bwd Packets/s=0 +3.05 | Init_Win_bytes_forward=-1 +1.28" -exist
+ipset add ddosxai_engel 192.168.50.4 timeout 300 comment "xgb n=299 p=0.98 | Avg Fwd Segment Size=379 +3.42 | Bwd Packets/s=0 +2.51 | Init_Win_bytes_forward=-1 +1.53" -exist
+ipset add ddosxai_engel 0.0.0.0 timeout 300 comment "xgb n=138 p=0.72 | Bwd Packets/s=0 +2.52 | URG Flag Count=0 +0.48 | Packet Length Std=0 +0.03" -exist
+iptables -A FORWARD -p udp --sport 137 -m hashlimit --hashlimit-name ddosxai_137 --hashlimit-mode dstip --hashlimit-above 1000/second -m comment --comment "xgb n=80 p=0.92 | Bwd Packets/s=0 +2.95 | URG Flag Count=0 +0.65 | Packet Length Std=0 +0.38" -j DROP
+iptables -A FORWARD -p udp --sport 389 -m hashlimit --hashlimit-name ddosxai_389 --hashlimit-mode dstip --hashlimit-above 1000/second -m comment --comment "xgb n=19 p=1.00 | Avg Fwd Segment Size=1472 +6.98 | Bwd Packets/s=0 +3.21 | URG Flag Count=0 +0.59" -j DROP
+ipset add ddosxai_engel 23.192.125.11 timeout 300 comment "xgb n=20 p=1.00 | Init_Win_bytes_forward=235 +7.18 | Packet Length Std=0 +1.68" -exist
+ipset add ddosxai_engel 112.121.107.20 timeout 300 comment "xgb n=10 p=0.99 | Init_Win_bytes_forward=179.5 +6.17 | Bwd Packets/s=0 +1.28 | Packet Length Std=0 +1.23" -exist
+ipset add ddosxai_engel 112.121.107.46 timeout 300 comment "xgb n=10 p=0.91 | Init_Win_bytes_forward=145 +4.52 | Bwd Packets/s=54463.6 +1.01 | Packet Length Std=0 +0.59" -exist
+iptables -A FORWARD -p udp --sport 138 -m hashlimit --hashlimit-name ddosxai_138 --hashlimit-mode dstip --hashlimit-above 1000/second -m comment --comment "xgb n=23 p=0.72 | Bwd Packets/s=0 +2.50 | URG Flag Count=0 +0.47 | Packet Length Std=0 +0.23" -j DROP

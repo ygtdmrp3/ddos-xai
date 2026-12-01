@@ -1,0 +1,14 @@
+# Docker test ortamı. Ham veri ve sonuçlar konteynere bağlanır, imajın içine girmez.
+#   docker compose run --rm analiz test       (ya da: bash scripts/docker_run.sh test)
+services:
+  analiz:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: ddos-xai-analiz:part2
+    environment:
+      TZ: Europe/Istanbul                       # kayıt ve STATUS saatleri yerel saatle
+      DDOSXAI_HOST_CPU: ${DDOSXAI_HOST_CPU:-}   # işlemci adı; docker_run.sh Mac'ten iletir
+    volumes:
+      - ../ddos-data:/data          # yzl405/ddos-data: ham zip, ara ve işlenmiş veri
+      - ./results:/app/results      # sonuçlar doğrudan depodaki results/ klasörüne yazılır

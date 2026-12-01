@@ -1,0 +1,25 @@
+{
+  "experiment": "e04_models_selected",
+  "finished_at": "2026-12-01 20:45:39",
+  "data_tag": "cap20000_seed42_01-12to03-11_d3d73baf",
+  "rows": {
+    "train": 216264,
+    "val": 54064,
+    "test": 135334
+  },
+  "n_model_columns": 78,
+  "versions": {
+    "python": "3.13.18",
+    "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+    "cpu": "Apple M2",
+    "cpu_count": 8,
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "imbalanced-learn": "0.14.2"
+  }
+}

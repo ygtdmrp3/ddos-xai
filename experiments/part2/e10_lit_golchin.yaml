@@ -1,0 +1,34 @@
+# G2.8 — [6] Golchin (2022): bölmesi bizimkiyle aynı (eğitim günü → test günü), doğrudan kıyas.
+# Yayımlanan kurulum: sıfır varyans ve 0,95 korelasyon elemesi (88 → 70 öznitelik); her saldırı
+# türü ve normal trafik için L1 cezalı LR ve doğrusal SVM katsayıları ile RF Gini önemi; her
+# yöntemde sınıf başına ilk N öznitelik (N = 20, 10, 5), sınıflar üzerinden birleşim, yöntemler
+# üzerinden kesişim (34, 23 ve 14 öznitelik); z-skor; RF, LR, SVM, NB, MLP. Bildirilen makro F1:
+# 23 öznitelikle RF 98,22, LR 97,38; tüm özniteliklerle RF 48,63, LR 91,58; PortMap'te LR F1 99,24.
+# Burada aynı adımlar bizim eğitim kümemizde uygulanır. Sadeleştirmeler: seçim 50.000 akışlık
+# tabakalı örneklemde yapılır (bizim karşılıklı bilgi adımındaki gibi) ve C = 1; SVM doğrusal
+# (çekirdek belirtilmemiş; 216 bin akışta çekirdekli SVM pratik değil); MLP iki gizli katmanlı
+# (makalede yedi katman, boyutları verilmemiş).
+name: e10_lit_golchin
+kind: literature
+base: ../../configs/base.yaml
+models: [rf, lr, svm, nb, mlp]
+preprocessing:
+  scale_models: [rf, lr, svm, nb, mlp]
+  scaler: standard
+efs:
+  sample: 50000
+  correlation_threshold: 0.95
+  C: 1.0
+  rf_trees: 100
+conditions:
+  - name: tum_oznitelikler
+    split: day
+  - name: efs_20
+    split: day
+    efs_top: 20
+  - name: efs_10
+    split: day
+    efs_top: 10
+  - name: efs_5
+    split: day
+    efs_top: 5

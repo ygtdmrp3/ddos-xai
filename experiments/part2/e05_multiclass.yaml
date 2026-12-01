@@ -1,0 +1,8 @@
+# G2.7 — İkincil ölçüt (K7): iki günde ortak altı saldırı türünde çok sınıflı makro F1.
+name: e05_multiclass
+kind: multiclass
+base: ../../configs/base.yaml
+models: [lr, dt, rf, xgb, lgbm, mlp]
+features:
+  columns_from: e03_feature_selection/selected_features.json
+  params_from: e04_models_selected/best_params.json

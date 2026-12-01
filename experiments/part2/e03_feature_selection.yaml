@@ -1,0 +1,6 @@
+# G2.7 — Öznitelik seçimi (K8): SHAP sırası ve k eğrisi; altı model, k ∈ {5, 10, 15, 20} ve tümü.
+# k, lgbm'in doğrulama makro F1 kaybına göre seçilir; test sonuçları yalnız raporlanır.
+name: e03_feature_selection
+kind: feature_selection
+base: ../../configs/base.yaml
+models: [lr, dt, rf, xgb, lgbm, mlp]

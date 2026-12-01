@@ -1,0 +1,14 @@
+# G2.7 — SHAP: dağıtılacak model için genel ve saldırı türü başına en etkili öznitelikler;
+# kural metni (G2.9) buradan beslenir. Model yalnız eğitim günüyle seçilir: lgbm, xgb, dt
+# içinde doğrulama makro F1'i en iyiye 0,5 puan yakın olanlardan LOAO ortalaması en yüksek olan.
+name: e07_shap
+kind: shap
+base: ../../configs/base.yaml
+models: []
+features:
+  columns_from: e03_feature_selection/selected_features.json
+  params_from: e04_models_selected/best_params.json
+shap:
+  choose_from: e04_models_selected/metrics.csv
+  loao_from: e06_loao/loao.csv
+  sample: 3000

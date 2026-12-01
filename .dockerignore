@@ -1,0 +1,10 @@
+# İmaja yalnız kod, ayarlar, testler ve deney tanımları girer.
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.DS_Store
+results
+reports
+system
+docker/README.md

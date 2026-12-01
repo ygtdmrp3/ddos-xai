@@ -1,0 +1,14 @@
+# G2.7 — Altı model, seçilmiş özniteliklerle; her modelde küçük bir ayar ızgarası.
+# Ayar doğrulama makro F1'ine göre seçilir (eşitlikte ilk, yani varsayılan ayar kalır).
+name: e04_models_selected
+base: ../../configs/base.yaml
+models: [lr, dt, rf, xgb, lgbm, mlp]
+features:
+  columns_from: e03_feature_selection/selected_features.json
+model_grid:
+  lr: [{}, {C: 0.1}, {C: 10.0}]
+  dt: [{}, {max_depth: 20}, {max_depth: 10}]
+  rf: [{}, {n_estimators: 300}, {max_depth: 20}]
+  xgb: [{}, {max_depth: 6}, {max_depth: 10}]
+  lgbm: [{}, {num_leaves: 31}, {num_leaves: 127}]
+  mlp: [{}, {hidden_layer_sizes: [128, 64]}]

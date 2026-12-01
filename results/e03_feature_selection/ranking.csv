@@ -1,0 +1,81 @@
+feature,status,mi,shap_mean_abs,shap_std,top5_freq,top10_freq,top15_freq,top20_freq,mi_rank,shap_rank
+Bwd Packets/s,aday,0.3592072362266663,0.2744342194960456,0.00700572248596834,1.0,1.0,1.0,1.0,1.0,1.0
+Avg Fwd Segment Size,aday,0.33160798570584693,0.1819914343777585,0.012156429176419145,1.0,1.0,1.0,1.0,4.0,2.0
+URG Flag Count,aday,0.12538349321467757,0.06958026354921754,0.0037345697747468514,1.0,1.0,1.0,1.0,39.0,3.0
+Init_Win_bytes_forward,aday,0.22170999157881655,0.05231688060967789,0.004559286758085125,1.0,1.0,1.0,1.0,28.0,4.0
+Packet Length Std,aday,0.2690122299244073,0.04846390445259508,0.005542832900299285,0.4,1.0,1.0,1.0,22.0,5.0
+Flow IAT Mean,aday,0.33144515515897877,0.04141014208713227,0.00625479544892294,0.0,1.0,1.0,1.0,5.0,6.0
+Max Packet Length,aday,0.3258244671986692,0.040177067843398154,0.011614035831169532,0.2,1.0,1.0,1.0,10.0,7.0
+min_seg_size_forward,aday,0.13358730495771654,0.03900810275341546,0.008812592647091505,0.4,1.0,1.0,1.0,38.0,8.0
+Init_Win_bytes_backward,aday,0.16283303883072686,0.031724970348649885,0.002449471762581397,0.0,1.0,1.0,1.0,36.0,9.0
+Fwd Packet Length Max,aday,0.30905809896122993,0.027529282035935226,0.011572292118335527,0.0,0.4,1.0,1.0,12.0,10.0
+Fwd IAT Std,aday,0.11786226813983469,0.024949420198018973,0.005741568140957059,0.0,0.2,1.0,1.0,40.0,11.0
+Fwd Header Length,aday,0.23936058388142367,0.024462168999952343,0.005420700259141229,0.0,0.4,1.0,1.0,27.0,12.0
+Total Length of Fwd Packets,aday,0.29711817660616324,0.01972262647146689,0.006553560013219634,0.0,0.0,0.6,1.0,16.0,13.0
+Flow Bytes/s,aday,0.26520538511279734,0.019430156763001877,0.00507403327672854,0.0,0.0,0.6,1.0,24.0,14.0
+Bwd Packet Length Min,aday,0.1519430774755377,0.019199614188479784,0.0023101307833005174,0.0,0.0,0.8,1.0,37.0,15.0
+Flow IAT Max,aday,0.3509183045283424,0.018584766427553395,0.0032665582792018462,0.0,0.0,0.6,1.0,2.0,16.0
+Flow Packets/s,aday,0.33779629522204746,0.015797340485709604,0.002071520496031328,0.0,0.0,0.2,1.0,3.0,17.0
+Flow Duration,aday,0.31009670336493755,0.013431007457603273,0.00221809477028184,0.0,0.0,0.0,1.0,11.0,18.0
+Total Fwd Packets,aday,0.11657654356650049,0.010844253825522369,0.003122216831111305,0.0,0.0,0.0,0.8,41.0,19.0
+Avg Bwd Segment Size,aday,0.22167489113848626,0.009782105411226264,0.0037833835291832593,0.0,0.0,0.2,1.0,29.0,20.0
+Bwd IAT Mean,aday,0.2734828830307978,0.00411752174932953,0.0016559173031399377,0.0,0.0,0.0,0.2,20.0,21.0
+Total Backward Packets,aday,0.2701093569850055,0.004105324498391245,0.0006870867112265931,0.0,0.0,0.0,0.0,21.0,22.0
+Bwd Header Length,aday,0.2787620655718117,0.00379606352086164,0.001446030555606148,0.0,0.0,0.0,0.0,18.0,23.0
+Down/Up Ratio,aday,0.2635874234954185,0.0013671263538998736,0.00032946792917961325,0.0,0.0,0.0,0.0,25.0,24.0
+Bwd IAT Max,aday,0.28099518981453064,0.00102783108050608,0.0005878685957835891,0.0,0.0,0.0,0.0,17.0,25.0
+Bwd IAT Min,aday,0.24169954963257223,0.001018016070806711,0.0007145712883824814,0.0,0.0,0.0,0.0,26.0,26.0
+Bwd IAT Total,aday,0.2760714289025492,0.000601623548276753,0.00024206907177411747,0.0,0.0,0.0,0.0,19.0,27.0
+Total Length of Bwd Packets,aday,0.22047273267775802,0.0005860175131720288,0.0006949590176939922,0.0,0.0,0.0,0.0,31.0,28.0
+Bwd Packet Length Max,aday,0.22109724901207706,0.0003522345703618777,0.00014230926346987444,0.0,0.0,0.0,0.0,30.0,29.0
+Packet Length Variance,aday,0.2675097484592861,0.0001885133120339578,0.0003770266240679156,0.0,0.0,0.0,0.0,23.0,30.0
+Fwd Packet Length Mean,korelasyon > 0.95: Avg Fwd Segment Size,0.32943283121833966,,,,,,,6.0,
+Packet Length Mean,korelasyon > 0.95: Avg Fwd Segment Size,0.3285665915509912,,,,,,,7.0,
+Fwd Packets/s,korelasyon > 0.95: Flow Packets/s,0.32735735906534713,,,,,,,8.0,
+Average Packet Size,korelasyon > 0.95: Avg Fwd Segment Size,0.32654809868071055,,,,,,,9.0,
+Flow IAT Std,korelasyon > 0.95: Flow IAT Mean,0.3090327468473757,,,,,,,13.0,
+Fwd Packet Length Min,korelasyon > 0.95: Avg Fwd Segment Size,0.30903187941121346,,,,,,,14.0,
+Min Packet Length,korelasyon > 0.95: Avg Fwd Segment Size,0.30301148817020973,,,,,,,15.0,
+Bwd Packet Length Mean,korelasyon > 0.95: Avg Bwd Segment Size,0.21964514195115425,,,,,,,32.0,
+Fwd IAT Max,korelasyon > 0.95: Flow IAT Max,0.21096152180689764,,,,,,,33.0,
+Fwd IAT Mean,korelasyon > 0.95: Flow IAT Mean,0.1923316653440219,,,,,,,34.0,
+Fwd IAT Total,korelasyon > 0.95: Flow Duration,0.18226281277595202,,,,,,,35.0,
+Fwd Packet Length Std,MI sırası > 30,0.1072521790406975,,,,,,,42.0,
+act_data_pkt_fwd,MI sırası > 30,0.09896714631431225,,,,,,,43.0,
+Flow IAT Min,MI sırası > 30,0.09810705065936576,,,,,,,44.0,
+Fwd IAT Min,korelasyon > 0.95: Flow IAT Min,0.07719665729306113,,,,,,,45.0,
+Protocol_17,MI sırası > 30,0.07380562241891231,,,,,,,46.0,
+Bwd IAT Std,korelasyon > 0.95: Bwd IAT Mean,0.06294044148057298,,,,,,,47.0,
+Protocol_6,korelasyon > 0.95: Protocol_17,0.062022827130644664,,,,,,,48.0,
+Active Min,MI sırası > 30,0.05926321349828734,,,,,,,49.0,
+CWE Flag Count,MI sırası > 30,0.054259968681823256,,,,,,,50.0,
+Bwd Packet Length Std,MI sırası > 30,0.05282731878424585,,,,,,,51.0,
+Idle Max,korelasyon > 0.95: Flow IAT Max,0.05133553589316331,,,,,,,52.0,
+Idle Mean,korelasyon > 0.95: Flow IAT Max,0.04957207708947786,,,,,,,53.0,
+Active Max,MI sırası > 30,0.04855170414868426,,,,,,,54.0,
+Active Mean,korelasyon > 0.95: Active Min,0.047880932948554555,,,,,,,55.0,
+Idle Min,MI sırası > 30,0.04195475817366634,,,,,,,56.0,
+Fwd PSH Flags,MI sırası > 30,0.03154516386750861,,,,,,,57.0,
+Idle Std,MI sırası > 30,0.02748108543015415,,,,,,,58.0,
+Active Std,MI sırası > 30,0.024980330631130254,,,,,,,59.0,
+Protocol_0,MI sırası > 30,0.005051177040983568,,,,,,,60.0,
+ACK Flag Count,MI sırası > 30,0.0012276387455574245,,,,,,,61.0,
+SYN Flag Count,MI sırası > 30,0.0,,,,,,,62.0,
+Bwd PSH Flags,sabit ya da kopya,,,,,,,,,
+Fwd URG Flags,sabit ya da kopya,,,,,,,,,
+Bwd URG Flags,sabit ya da kopya,,,,,,,,,
+FIN Flag Count,sabit ya da kopya,,,,,,,,,
+RST Flag Count,sabit ya da kopya,,,,,,,,,
+PSH Flag Count,sabit ya da kopya,,,,,,,,,
+ECE Flag Count,sabit ya da kopya,,,,,,,,,
+Fwd Header Length.1,sabit ya da kopya,,,,,,,,,
+Fwd Avg Bytes/Bulk,sabit ya da kopya,,,,,,,,,
+Fwd Avg Packets/Bulk,sabit ya da kopya,,,,,,,,,
+Fwd Avg Bulk Rate,sabit ya da kopya,,,,,,,,,
+Bwd Avg Bytes/Bulk,sabit ya da kopya,,,,,,,,,
+Bwd Avg Packets/Bulk,sabit ya da kopya,,,,,,,,,
+Bwd Avg Bulk Rate,sabit ya da kopya,,,,,,,,,
+Subflow Fwd Packets,sabit ya da kopya,,,,,,,,,
+Subflow Fwd Bytes,sabit ya da kopya,,,,,,,,,
+Subflow Bwd Packets,sabit ya da kopya,,,,,,,,,
+Subflow Bwd Bytes,sabit ya da kopya,,,,,,,,,

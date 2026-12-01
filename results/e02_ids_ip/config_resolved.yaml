@@ -1,0 +1,79 @@
+seed: 42
+paths:
+  data_root: ../ddos-data
+  raw_subdir: raw
+  interim_subdir: interim
+  processed_subdir: processed
+  results_dir: results
+ingest:
+  chunksize: 250000
+  part_rows: 1000000
+runtime:
+  workers: 1
+days:
+  train: 01-12
+  test: 03-11
+columns:
+  exclude_from_model:
+  - Source IP
+  - Destination IP
+  - Source Port
+  - Destination Port
+  - Timestamp
+  - Inbound
+  one_hot:
+    Protocol:
+    - 0
+    - 6
+    - 17
+cleaning:
+  drop_duplicates: true
+  impute_if_class_loss_above: 0.01
+sampling:
+  max_per_attack: 20000
+  keep_all_benign: true
+validation:
+  fraction: 0.2
+  by: rows
+preprocessing:
+  scale_models:
+  - lr
+  - mlp
+  resampling: none
+evaluation:
+  unseen_type: PortMap
+  common_types:
+  - NetBIOS
+  - LDAP
+  - MSSQL
+  - UDP
+  - UDP-Lag
+  - SYN
+  latency_single_rows: 1000
+selection:
+  correlation_threshold: 0.95
+  mi_sample: 50000
+  mi_keep: 30
+  shap_model: lgbm
+  shap_rounds: 5
+  shap_fit_fraction: 0.5
+  shap_sample: 5000
+  k_values:
+  - 5
+  - 10
+  - 15
+  - 20
+  candidate_k:
+  - 5
+  - 10
+  - 15
+  max_f1_loss: 0.005
+  reference_model: lgbm
+name: e02_ids_ip
+models:
+- lr
+- rf
+features:
+  include_identifiers:
+  - Source IP
+  - Destination IP

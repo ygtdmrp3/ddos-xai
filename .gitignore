@@ -1,0 +1,17 @@
+# ortam
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.DS_Store
+
+# çalıştırma kayıtları ve eski/yerel sonuç kopyaları
+results/logs/
+results/_onceki/
+results/_mac_yerel/
+
+# veri depoya girmez (DDOSXAI_DATA ya da kökteki data/; src/ddosxai/data koddur)
+/data/
+*.zip
+*.parquet

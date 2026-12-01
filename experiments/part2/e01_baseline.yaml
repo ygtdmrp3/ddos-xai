@@ -1,0 +1,6 @@
+# G2.6 — İlk uçtan uca sonuç: tüm özniteliklerle LR ve RF, resmi gün bölmesi (K1).
+# Beklenti: [6]'da aynı bölmede tüm özniteliklerle RF makro F1 48,63'e düşmüştü;
+# düşük bir taban çizgisi normaldir, öznitelik seçimi (G2.7) bunun üzerine kurulur.
+name: e01_baseline_lr_rf
+base: ../../configs/base.yaml
+models: [lr, rf]

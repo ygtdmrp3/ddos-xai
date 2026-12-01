@@ -1,0 +1,31 @@
+# G2.8 — [10] Kayacan (2024) yeniden üretimi (yol haritası 4.5.1, K10).
+# Yayımlanan kurulum: 431.371 akışlık, önceden temizlenmiş bir alt küme (eğitim 258.822, test
+# 172.529; yaklaşık %60/%40); her saldırı türü için karşılıklı bilgiyle (KB) seçilmiş ilk 3–10
+# öznitelik; seçimden sonra normalizasyon; KNN (k = 5), RF, karar ağacı ve NB. Bildirilen: tüm
+# özniteliklerle normal trafiği tanıma doğruluğu %99,34 (KNN).
+# Burada 2 × 2 düzen: bölme (eğitim günü örnekleminde %60/%40 rastgele | gün bölmesi) ×
+# öznitelikler (kimlik sütunları dışında hepsi | KB sırasında ilk 10).
+# Sadeleştirme: tür başına ayrı ikili görev yerine tek ikili görev ve tek öznitelik kümesi
+# (k = 10, [10]'un tür başına en sık seçtiği sayı); normalizasyon min-max.
+name: e09_lit_kayacan
+kind: literature
+base: ../../configs/base.yaml
+models: [knn, rf, dt, nb]
+model_params:
+  knn: {n_neighbors: 5}
+preprocessing:
+  scale_models: [knn, rf, dt, nb]
+  scaler: minmax
+conditions:
+  - name: rastgele_tum
+    split: random
+    test_fraction: 0.4
+  - name: rastgele_kb10
+    split: random
+    test_fraction: 0.4
+    mi_top: 10
+  - name: gun_tum
+    split: day
+  - name: gun_kb10
+    split: day
+    mi_top: 10

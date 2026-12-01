@@ -1,0 +1,8 @@
+# G2.7 — Görülmemiş saldırı: her tür sırayla eğitimden çıkarılır (leave-one-attack-out).
+name: e06_loao
+kind: loao
+base: ../../configs/base.yaml
+models: [lr, dt, rf, xgb, lgbm, mlp]
+features:
+  columns_from: e03_feature_selection/selected_features.json
+  params_from: e04_models_selected/best_params.json

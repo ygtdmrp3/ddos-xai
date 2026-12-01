@@ -1,0 +1,15 @@
+{
+  "k": 5,
+  "val_macro_f1_all": 0.999452391251541,
+  "val_macro_f1_k": 0.997349486312431,
+  "rule_met": true,
+  "features": [
+    "Bwd Packets/s",
+    "Avg Fwd Segment Size",
+    "URG Flag Count",
+    "Init_Win_bytes_forward",
+    "Packet Length Std"
+  ],
+  "reference_model": "lgbm",
+  "rule": "[5, 10, 15] içinden, lgbm doğrulama makro F1 kaybı tüm özniteliklere göre 0.005 ve altında olan en küçük k"
+}
